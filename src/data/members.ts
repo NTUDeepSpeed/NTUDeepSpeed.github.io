@@ -42,6 +42,7 @@ export const team: Member[] = [
     name: "Gao XinWei",
     role: "Mentor",
     dept: "PhD, CS/AI (Real-time Systems and RL)",
+    linkedin: "https://www.linkedin.com/in/sherwin-xinwei-gao",
     photo: "/assets/team/xinwei.webp",
   },
   {
