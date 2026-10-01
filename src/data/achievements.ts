@@ -20,9 +20,10 @@ export const achievements: AchievementEntry[] = [
     date: "Sep 2026",
     name: "6th RoboRacer Sim Racing League",
     loc: "IROS 2026 (Online)",
-    result: "Upcoming",
-    detail: "",
-    upcoming: true,
+    result: "P2",
+    qualResult: "Q1/55",
+    detail: "Qualified 1st of 55 teams; placed 2nd",
+    podium: true,
   },
   {
     date: "Aug 2026",
@@ -57,6 +58,14 @@ export const achievements: AchievementEntry[] = [
     detail: "",
   },
   {
+    date: "Jun 2024",
+    name: "18th Roboracer Autonomous Racing Competition",
+    loc: "IV 2024 @ Jeju Island, Korea",
+    result: "",
+    qualResult: "Q13/17",
+    detail: "Qualified 13th of 17 teams",
+  },
+  {
     date: "2022",
     name: "Team founded",
     loc: "NTU, Singapore",
@@ -67,7 +76,7 @@ export const achievements: AchievementEntry[] = [
 ];
 
 export const achievementStats = {
-  bestRanking: { value: "#9", foot: "@ ICRA 2026" },
+  bestRanking: { value: "#2", foot: "@ IROS 2026" },
   races: {
     value: String(achievements.filter((e) => !e.founded && !e.upcoming).length),
     foot: "3 countries",

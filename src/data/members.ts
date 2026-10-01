@@ -24,7 +24,7 @@ export interface Member {
 
 export const team: Member[] = [
   {
-    name: "Assoc Prof Arvind Easwaran",
+    name: "Prof Arvind Easwaran",
     role: "Advisor",
     dept: "College of Computing and Data Science",
     linkedin: "https://www.linkedin.com/in/arvind-easwaran-066544292",
@@ -37,6 +37,11 @@ export const team: Member[] = [
     dept: "PhD, IGP-ERI@N",
     linkedin: "https://www.linkedin.com/in/raditya-chema-hafizh-pradigta-7b4ba4190",
     photo: "/assets/team/chema.webp",
+  },
+  {
+    name: "Gao XinWei",
+    role: "Mentor",
+    dept: "PhD, CS/AI (Real-time Systems and RL)",
   },
   {
     name: "Ting-Ju Chen",
