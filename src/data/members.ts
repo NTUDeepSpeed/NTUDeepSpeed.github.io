@@ -42,6 +42,7 @@ export const team: Member[] = [
     name: "Gao XinWei",
     role: "Mentor",
     dept: "PhD, CS/AI (Real-time Systems and RL)",
+    photo: "/assets/team/xinwei.webp",
   },
   {
     name: "Ting-Ju Chen",
