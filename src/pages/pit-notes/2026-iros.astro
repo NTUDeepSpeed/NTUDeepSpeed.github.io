@@ -1,0 +1,137 @@
+---
+import Base from "../../layouts/Base.astro";
+import { icons } from "../../components/icons";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Second on the podium at IROS 2026",
+  description:
+    "1st in qualifying and 2nd in the final, just 0.44 s off the win — the 6th RoboRacer Sim Racing League at IROS 2026, and what the last tenth of a second taught us.",
+  image: new URL("/assets/pit-notes/2026-iros/sim-run.jpg", Astro.site).toString(),
+  datePublished: "2026-12-11",
+  author: { "@type": "Organization", name: "NTU DeepSpeed", url: Astro.site?.toString() },
+  publisher: { "@type": "Organization", name: "NTU DeepSpeed", url: Astro.site?.toString() },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+
+<Base
+  active="pit-notes"
+  title="Second on the podium at IROS 2026"
+  description="1st in qualifying and 2nd in the final, just 0.44 s off the win — the 6th RoboRacer Sim Racing League at IROS 2026, and what the last tenth of a second taught us."
+  ogType="article"
+  ogImage="/assets/pit-notes/2026-iros/sim-run.jpg"
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content="2026-12-11" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  </Fragment>
+  <article class="article-wrap">
+    <a href="/pit-notes/" class="article-back">
+      <Fragment set:html={icons.arrowLeft()} />
+      All pit notes
+    </a>
+    <div class="hero-eyebrow" style="margin-bottom:12px;color:var(--accent)" data-reveal>
+      Race report · Dec 11 · 2026
+    </div>
+    <h1 style="font-size:clamp(40px,6vw,64px);margin-bottom:16px" data-reveal>
+      Second on the podium at IROS 2026
+    </h1>
+    <p class="hero-sub" style="margin-bottom:24px" data-reveal>
+      1st in qualifying and 2nd in the final at the 6th RoboRacer Sim Racing League, and what
+      chasing the last tenth of a second taught us.
+    </p>
+    <div class="article-byline" data-reveal>
+      <span>By Mu-En Li and the IROS crew</span>
+      <span>·</span>
+      <span>4 min read</span>
+    </div>
+    <figure class="article-figure">
+      <img
+        class="article-media"
+        data-reveal
+        src="/assets/pit-notes/2026-iros/sim-run.jpg"
+        alt="Our car running autonomously in the AutoDRIVE Simulator, with lap times and sensor readouts on screen"
+      />
+      <figcaption>Our entry in the AutoDRIVE Simulator</figcaption>
+    </figure>
+    <div class="article-body">
+      <p>
+        🥈 We finished 2nd at the 6th RoboRacer Sim Racing League at IROS 2026! After landing 1st
+        in qualifying, we finished the final race just 0.44 s off the top spot, with zero
+        collisions, a 7.19 s best lap, and top speeds above 11 m/s.
+      </p>
+      <div class="tele" style="margin-bottom:32px" data-reveal>
+        <div class="hero-eyebrow" style="margin-bottom:16px">IROS 2026 · results</div>
+        <div class="tele-row"><span class="k">Qualifying</span><span class="v red">1st</span></div>
+        <div class="tele-row"><span class="k">Final race</span><span class="v red">2nd</span></div>
+        <div class="tele-row"><span class="k">Race time</span><span class="v">72.26 s</span></div>
+        <div class="tele-row"><span class="k">Best lap</span><span class="v">7.19 s</span></div>
+        <div class="tele-row"><span class="k">Collisions</span><span class="v">0</span></div>
+        <div class="tele-row"><span class="k">Top speed</span><span class="v">11+ m/s</span></div>
+      </div>
+      <h2>A close podium</h2>
+      <p>
+        Siga Siga Racing Team took the win in 71.82 s with the fastest lap of the competition at
+        7.16 s, and rulim took third in 73.97 s. Congratulations to both on an incredibly close
+        podium.
+      </p>
+      <p>
+        From ICCAS 2025, ICRA 2026, to IFAC 2026, and now the IROS 2026 podium, every competition
+        has pushed our stack further, and this one taught us that the last tenth of a second can
+        hide anywhere, from tyre slip to network latency.
+      </p>
+      <h2>What we learned</h2>
+      <p>
+        The rank is more than just a number: it stands for what we learned along the way. Here are
+        the four lessons from our primary engineer, Mu-En Li.
+      </p>
+      <p>
+        <strong>The bug wasn't robotics, it was TCP.</strong> Our Linux test PC crashed the car 208
+        times in 29 laps, while a laptop ran the same code cleanly. Nagle's algorithm plus delayed
+        ACKs had dropped the simulator loop from 60 Hz to 10 Hz. A small immediate-ACK shim brought
+        it down to 2 collisions in 47 laps.
+      </p>
+      <p>
+        <strong>Respect the physics.</strong> The sim's throttle commands motor torque, and a big
+        throttle step spins the rear wheels up far faster than the car can follow. That gap is tyre
+        slip. Ignore it and the odometry lies and localization (a particle filter matching lidar to
+        our own SLAM map) drifts. Limiting wheelspin plus an optimised raceline took us from 5.78 s
+        to 5.45 s a lap, with zero collisions.
+      </p>
+      <p>
+        <strong>Stop tuning by feel.</strong> We built an offline car and controller model that
+        reproduced real laps to within 0.02 s, so we could score racelines without 5-minute live
+        runs. Phase 1 ended with 30 consecutive laps between 4.93 and 5.00 s, with zero collisions.
+      </p>
+      <p>
+        <strong>Beat your own "theoretical" floor.</strong> On the new Phase 2 track we went from
+        8.9 s to 7.2 s in five days using Bayesian optimisation against the model. Our analysis said
+        7.42 s was the limit for a perfect car. We got under it by decoupling the steering path from
+        the speed-planning path and catching an odometer that double-counted late, bursty sensor
+        packets. A model's floor is only as good as its assumptions.
+      </p>
+      <p>
+        When you are pushing the frontiers, you need to start investigating every element that
+        exists to extract even the smallest gains. Being critical in every possible way really
+        helps when it comes to tuning for the last 0.1 s.
+      </p>
+      <h2>Thank you</h2>
+      <p>
+        Huge thanks to the team: Ting-Ju Chen, Baba Moolya, Abhiram Chennupati, Eduardo de Conto,
+        Kah Lok Wong, Mu-En Li, Raditya Chema Hafizh Pradigta, Hari, and Yun-Tung Lee.
+      </p>
+      <p>
+        And a big thank you to AutoDRIVE Ecosystem and The Roboracer Foundation for organising such
+        a well-run competition. See you at the next race! 🏎️💨
+      </p>
+    </div>
+    <div class="checkered" style="padding:24px 0">🏁</div>
+    <a class="btn ghost" href="/pit-notes/" style="text-decoration:none">All pit notes</a>
+  </article>
+</Base>
+
+<script>
+  import "../../scripts/reading-progress";
+</script>

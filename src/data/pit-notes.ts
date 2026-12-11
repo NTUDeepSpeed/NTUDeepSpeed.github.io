@@ -16,6 +16,16 @@ export interface PitNote {
 /** Newest first. Add new write-ups here and create a page under pit-notes/. */
 export const pitNotes: PitNote[] = [
   {
+    tag: "Race report",
+    date: "Dec 11",
+    year: "2026",
+    title: "Second on the podium at IROS 2026",
+    blurb:
+      "1st in qualifying and 2nd in the final, just 0.44 s off the win at the 6th RoboRacer Sim Racing League, plus four lessons from chasing the last tenth.",
+    href: "/pit-notes/2026-iros/",
+    thumb: "/assets/pit-notes/2026-iros/sim-run.jpg",
+  },
+  {
     tag: "Recruitment",
     date: "Sep 11",
     year: "2026",

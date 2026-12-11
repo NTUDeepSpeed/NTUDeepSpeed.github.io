@@ -23,6 +23,7 @@ export const achievements: AchievementEntry[] = [
     result: "P2",
     qualResult: "Q1/55",
     detail: "Qualified 1st of 55 teams; placed 2nd",
+    readMore: "/pit-notes/2026-iros/",
     podium: true,
   },
   {
