@@ -62,10 +62,16 @@
 
 .sponsor-panel {
   background: var(--bg-elev-1); border: 1px solid var(--line); border-radius: 8px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 16px; padding: 56px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 56px; overflow: hidden;
 }
-.sponsor-panel img { display: block; height: 112px; width: auto; max-width: 100%; object-fit: contain; }
+/* NTU school marks share one lockup grid (crest, wordmark, divider and school name at the
+   same offsets in each asset), so left-aligning them stacks every part in a column. */
+.sponsor-stack { display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+.sponsor-panel img {
+  display: block; height: 112px; width: auto; max-width: 100%;
+  object-fit: contain; object-position: left center;
+}
 
 .checkered { text-align: center; font-size: 22px; padding: 32px 0 0; }
 
