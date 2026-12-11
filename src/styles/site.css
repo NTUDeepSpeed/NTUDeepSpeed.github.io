@@ -62,8 +62,8 @@
 
 .sponsor-panel {
   background: var(--bg-elev-1); border: 1px solid var(--line); border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  padding: 56px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 56px; overflow: hidden;
 }
 .sponsor-panel img { display: block; height: 112px; width: auto; max-width: 100%; object-fit: contain; }
 
