@@ -72,6 +72,25 @@
   display: block; height: 112px; width: auto; max-width: 100%;
   object-fit: contain; object-position: left center;
 }
+/* Two groups: NTU schools on the left, industry sponsor on the right, split by a rule. */
+.sponsor-panel { gap: 56px; align-items: stretch; }
+.sponsor-group { display: flex; flex-direction: column; min-width: 0; }
+.sponsor-label { margin-bottom: 16px; }
+.sponsor-industry {
+  border-left: 1px solid var(--line); padding-left: 56px;
+  align-items: center; justify-content: flex-start;
+}
+.sponsor-industry .sponsor-label { align-self: center; }
+.sponsor-panel img.sponsor-amd {
+  height: auto; width: 260px; max-width: 100%; margin: auto 0; object-position: center;
+}
+
+@media (max-width: 900px) {
+  .sponsor-panel { flex-direction: column; gap: 32px; }
+  .sponsor-industry { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 32px; align-items: flex-start; }
+  .sponsor-industry .sponsor-label { align-self: flex-start; }
+  .sponsor-panel img.sponsor-amd { width: 200px; margin: 0; }
+}
 
 .checkered { text-align: center; font-size: 22px; padding: 32px 0 0; }
 
